@@ -1,4 +1,4 @@
-name: Build Jardin d'eveil APK
+name: Build Jardin d'eveil APK & PWA
 
 on:
   push:
@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   build-android:
@@ -55,3 +57,26 @@ jobs:
         with:
           name: Jardin_d_Eveil-APK
           path: Jardin_d_Eveil.apk
+
+      - name: Publish APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-apk
+          name: Jardin d'éveil APK
+          files: Jardin_d_Eveil.apk
+
+      - name: Upload PWA to Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./www
+
+  deploy-pages:
+    needs: build-android
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
