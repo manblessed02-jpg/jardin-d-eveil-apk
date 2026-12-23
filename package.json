@@ -1,0 +1,1 @@
+ls -la && if [ -f Jardin_d_Eveil_APK_Projet.zip ]; then unzip -o Jardin_d_Eveil_APK_Projet.zip && rm -f Jardin_d_Eveil_APK_Projet.zip; fi && rm -rf github && git add -A && git commit -m "Ajout package.json et fichiers projet" && git push
