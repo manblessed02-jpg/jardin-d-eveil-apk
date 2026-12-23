@@ -15,6 +15,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Unzip project archive
+        run: |
+          if [ -f "Jardin_d_Eveil_APK_Projet.zip" ]; then
+            unzip -o Jardin_d_Eveil_APK_Projet.zip
+          fi
+
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
